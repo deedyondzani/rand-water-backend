@@ -48,7 +48,15 @@ public class PumpController {
             dto.setEngineRoom("ER" + cfg.getErRoom());
             dto.setStatus(st != null ? st.getStatus() : "Standby");
             dto.setFlowRate(cfg.getFlowCapacity());
-            dto.setRunningTime(formatRunningTime(st != null ? st.getAccumulatedSeconds() : 0L));
+            long totalSeconds = 0L;
+            if (st != null) {
+                totalSeconds = st.getAccumulatedSeconds() != null ? st.getAccumulatedSeconds() : 0L;
+                // If the pump is currently running, add the time elapsed since it started
+                if ("Running".equals(st.getStatus()) && st.getStartTimestamp() != null) {
+                    totalSeconds += java.time.Duration.between(st.getStartTimestamp(), java.time.LocalDateTime.now()).getSeconds();
+                }
+            }
+            dto.setRunningTime(formatRunningTime(totalSeconds));
             dto.setDestination(st != null ? st.getDestination() : "Whiteridge");
             result.add(dto);
         }
