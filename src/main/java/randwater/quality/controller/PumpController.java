@@ -105,8 +105,10 @@ public class PumpController {
             String eventType = "PUMP_" + newStatus.toUpperCase();
             if ("Tripped".equals(newStatus)) eventType = "STATUS_CHANGE";
             if ("Maintenance".equals(newStatus)) eventType = "MAINTENANCE";
-            String details = String.format("Pump %d changed %s → %s",
-                pump.getPumpNumber(), oldStatus, newStatus);
+            Integer totalFlow = pumpStateRepository.sumRunningFlowByPlant(pump.getPlantName());
+            if (totalFlow == null) totalFlow = 0;
+            String details = String.format("Pump %d changed %s → %s (Total plant flow: %d ML/d)",
+                pump.getPumpNumber(), oldStatus, newStatus, totalFlow);
             auditLogService.log(AuditLogService.currentUsername(), pump.getPlantName(), eventType, details, "api");
         } catch (Exception e) {
             System.err.println("Audit log write failed: " + e.getMessage());
