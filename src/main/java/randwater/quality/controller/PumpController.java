@@ -107,7 +107,7 @@ public class PumpController {
             if ("Maintenance".equals(newStatus)) eventType = "MAINTENANCE";
             String details = String.format("Pump %d changed %s → %s",
                 pump.getPumpNumber(), oldStatus, newStatus);
-            auditLogService.log("admin", pump.getPlantName(), eventType, details, "api");
+            auditLogService.log(AuditLogService.currentUsername(), pump.getPlantName(), eventType, details, "api");
         } catch (Exception e) {
             System.err.println("Audit log write failed: " + e.getMessage());
         }
@@ -148,7 +148,7 @@ public class PumpController {
         pumpStateRepository.save(pump);
 
         try {
-            auditLogService.log("admin", pump.getPlantName(), "DESTINATION",
+            auditLogService.log(AuditLogService.currentUsername(), pump.getPlantName(), "DESTINATION",
                 String.format("Pump %d destination %s → %s", pump.getPumpNumber(), oldDest, destination), "api");
         } catch (Exception e) { /* ignore */ }
 

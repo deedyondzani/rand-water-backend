@@ -94,7 +94,7 @@ public class AccessRequestController {
         try {
             User u = userRepo.findById(right.getUserId()).orElse(null);
             String uname = u != null ? u.getUsername() : ("user#" + right.getUserId());
-            auditLogService.log("admin", right.getPlantName(), "ACCESS_APPROVED",
+            auditLogService.log(AuditLogService.currentUsername(), right.getPlantName(), "ACCESS_APPROVED",
                 "Approved " + uname + " access to " + right.getPlantName(), "api");
         } catch (Exception ignored) {}
 
@@ -120,7 +120,7 @@ public class AccessRequestController {
         try {
             User u = userRepo.findById(right.getUserId()).orElse(null);
             String uname = u != null ? u.getUsername() : ("user#" + right.getUserId());
-            auditLogService.log("admin", right.getPlantName(), "ACCESS_DENIED",
+            auditLogService.log(AuditLogService.currentUsername(), right.getPlantName(), "ACCESS_DENIED",
                 "Denied " + uname + " access to " + right.getPlantName(), "api");
         } catch (Exception ignored) {}
 

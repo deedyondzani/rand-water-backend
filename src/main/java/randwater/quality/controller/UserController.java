@@ -126,7 +126,7 @@ public class UserController {
         }
 
         try {
-            auditLogService.log("admin", null, "USER_CREATE",
+            auditLogService.log(AuditLogService.currentUsername(), null, "USER_CREATE",
                 "Created user '" + u.getUsername() + "' with role " + req.getRoleName(), "api");
         } catch (Exception ignored) {}
 
@@ -182,7 +182,7 @@ public class UserController {
         }
 
         try {
-            auditLogService.log("admin", null, "USER_UPDATE",
+            auditLogService.log(AuditLogService.currentUsername(), null, "USER_UPDATE",
                 "Updated user '" + u.getUsername() + "'", "api");
         } catch (Exception ignored) {}
 
@@ -204,7 +204,7 @@ public class UserController {
         userRepo.delete(u);
 
         try {
-            auditLogService.log("admin", null, "USER_DELETE",
+            auditLogService.log(AuditLogService.currentUsername(), null, "USER_DELETE",
                 "Deleted user '" + u.getUsername() + "'", "api");
         } catch (Exception ignored) {}
 
@@ -223,7 +223,7 @@ public class UserController {
         userRepo.save(u);
 
         try {
-            auditLogService.log("admin", null, "USER_RESET_PASSWORD",
+            auditLogService.log(AuditLogService.currentUsername(), null, "USER_RESET_PASSWORD",
                 "Reset password for '" + u.getUsername() + "' to temp123", "api");
         } catch (Exception ignored) {}
 

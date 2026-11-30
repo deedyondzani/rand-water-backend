@@ -10,6 +10,9 @@ import randwater.quality.repository.AuditLogRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 
 @Service
 @RequiredArgsConstructor
@@ -64,4 +67,17 @@ public class AuditLogService {
             .collect(java.util.stream.Collectors.toList());
     }
 
+
+    /**
+     * Returns the authenticated username from the JWT security context.
+     * Falls back to "system" for scheduled tasks / async threads.
+     */
+    public static String currentUsername() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()
+                || auth instanceof AnonymousAuthenticationToken) {
+            return "system";
+        }
+        return auth.getName();
+    }
 }
